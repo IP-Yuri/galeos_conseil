@@ -6,69 +6,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GALEOS CONSEIL — Audit, Finance & Conseil Juridique</title>
     <meta name="description"
-        content="GALEOS CONSEIL — Cabinet d'audit, de finance et de conseil juridique. La confiance est le socle de votre croissance.">
+        content="GALEOS CONSEIL — Cabinet d'audit, de finance et de conseil juridique. La confiance est le socle de votre croissance institutionnelle.">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-    <!-- ═══════════════════════════════════════════════════════
-         NAVIGATION — Sticky with backdrop-blur
-    ════════════════════════════════════════════════════════ -->
-    <nav id="navbar" aria-label="Navigation principale">
-        <div class="nav-container">
-            <!-- Logo -->
-            <a href="#" class="nav-logo" aria-label="GALEOS CONSEIL — Accueil">
-                <!-- Inline SVG: Scales of Justice icon -->
-                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true">
-                    <rect x="2" y="2" width="36" height="36" rx="6" stroke="currentColor" stroke-width="2"
-                        fill="none" />
-                    <path
-                        d="M20 8v24M12 14l8-4 8 4M12 14l-2 8h4c0 2 2 3 4 3s4-1 4-3h4l-2-8M28 14l-2 8h4c0 2 2 3 4 3s4-1 4-3h4l-2-8"
-                        stroke="currentColor" stroke-width="1.5" fill="none" />
-                    <!-- Simplified balance icon -->
-                    <line x1="20" y1="10" x2="20" y2="32" stroke="currentColor" stroke-width="1.8" />
-                    <line x1="12" y1="16" x2="28" y2="16" stroke="currentColor" stroke-width="1.8" />
-                    <circle cx="12" cy="16" r="2" fill="currentColor" opacity="0.3" />
-                    <circle cx="28" cy="16" r="2" fill="currentColor" opacity="0.3" />
-                    <path d="M9 20 C9 23 12 25 15 22" stroke="currentColor" stroke-width="1.2" fill="none" />
-                    <path d="M25 20 C25 23 28 25 31 22" stroke="currentColor" stroke-width="1.2" fill="none" />
-                    <rect x="16" y="30" width="8" height="2" rx="1" fill="currentColor" opacity="0.5" />
-                </svg>
-                <span class="logo-text">GALEOS CONSEIL</span>
-            </a>
+    <!-- ═══════════════════════════════════════════════════════════
+         NAVIGATION
+    ═══════════════════════════════════════════════════════════ -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">Galeos Conseil</a>
 
-            <!-- Desktop Links -->
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#hero">Accueil</a></li>
-                <li class="dropdown">
-                    <a href="#services" class="dropbtn">Expertises ▾</a>
-                    <div class="dropdown-content">
-                        <a href="#audit">Audit & Finance</a>
-                        <a href="#juridique">Juridique & Fiscal</a>
-                        <a href="digital.html" class="highlight-link">Innovation & Data <span class="badge">New</span></a>
-                    </div>
-    </li>
-                <li><a href="#methodology">Notre Approche</a></li>
-                <!-- Shown only inside mobile overlay -->
-                <li class="mobile-cta-item"><a href="#contact" class="btn-gold mobile-overlay-cta">Contactez-nous</a>
-                </li>
-            </ul>
+        <ul class="nav-links">
+            <li><a href="#hero">Accueil</a></li>
+            <li class="dropdown">
+                <a href="#expertise">Expertises ▾</a>
+                <div class="dropdown-content">
+                    <a href="#audit">Audit & Finance</a>
+                    <a href="#juridique">Juridique & Fiscal</a>
+                    <a href="data.html">Data & Analytics <span class="badge">NEW</span></a>
+                </div>
+            </li>
+            <li><a href="#methodology">Approche</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
 
-            <!-- CTA -->
-            <a href="#contact" class="nav-cta">Contactez-nous</a>
-
-            <!-- Mobile Hamburger -->
-            <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <div class="nav-actions">
+            <a href="#contact" class="nav-cta">Mandat Privé</a>
+            <button class="hamburger" id="hamburger-btn">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -76,349 +51,190 @@
         </div>
     </nav>
 
-    <!-- ═══════════════════════════════════════════════════════
-         HERO SECTION
-    ════════════════════════════════════════════════════════ -->
-    <header id="hero">
-        <!-- Subtle geometric CSS pattern overlay -->
-        <div class="hero-pattern" aria-hidden="true"></div>
-
-        <div class="hero-content">
-            <!-- Decorative accent bar -->
-            <span class="hero-accent-bar" aria-hidden="true"></span>
-
-            <h1>La confiance est le socle de votre croissance.</h1>
-
-            <p class="hero-subtitle">
-                Audit, Finance et Conseil Juridique pour bâtir votre avenir avec l'assurance d'une expertise reconnue et
-                d'une intégrité absolue.
-            </p>
-
-            <a href="#services" class="btn-gold">
-                Découvrir nos services
-                <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-        </div>
-
-        <!-- Scroll Prompt -->
-        <div class="scroll-prompt" aria-hidden="true">
-            <span class="scroll-text">DÉCOUVRIR</span>
-            <span class="scroll-chevron">
-                <svg width="20" height="12" viewBox="0 0 20 12" fill="none">
-                    <path d="M1 1L10 10L19 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-            </span>
-        </div>
-    </header>
-
-    <!-- ═══════════════════════════════════════════════════════
-         SERVICES SECTION — 2×2 Bento Grid
-    ════════════════════════════════════════════════════════ -->
-    <section id="services" aria-labelledby="services-title">
-        <div class="section-container">
-            <!-- Section Header -->
-            <div class="section-header">
-                <span class="section-label">NOS SERVICES</span>
-                <h2 id="services-title">Nos Domaines d'Excellence</h2>
-                <p class="section-desc">
-                    Une expertise pluridisciplinaire au service de votre performance. Nous accompagnons votre croissance
-                    avec précision et intégrité.
-                </p>
+    <main>
+        <!-- ═══════════════════════════════════════════════════════════
+             HERO SECTION
+        ═══════════════════════════════════════════════════════════ -->
+        <header id="hero" class="grad-hero">
+            <div class="hero-content reveal">
+                <span class="hero-tag">Excellence Institutionnelle</span>
+                <h1 class="hero-title">La confiance est le socle de votre croissance.</h1>
+                <p class="hero-subtitle">Audit, Finance et Conseil Juridique pour bâtir votre avenir avec l'assurance
+                    d'une expertise reconnue et d'une intégrité absolue.</p>
+                <div class="hero-btns">
+                    <a href="#expertise" class="btn-primary">Explorer nos Expertises</a>
+                    <a href="#contact" class="btn-ghost">Initier un Mandat</a>
+                </div>
             </div>
 
-            <!-- 2×2 Grid -->
-            <div class="services-grid" >
-                <!-- Card 1: Audit -->
-                <article class="service-card" id="audit">
-                    <div class="card-icon" >
-                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                            <path d="M4 24L10 12L16 20L22 8L28 16" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                            <circle cx="26" cy="8" r="4" stroke="currentColor" stroke-width="1.5" fill="none" />
-                            <path d="M24 6L28 10" stroke="currentColor" stroke-width="1.5" />
-                        </svg>
+            <div class="hero-visual reveal">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK7BBZA9ClyKd7oW1zZOFKVRjFyb_Q8_gYHQCy2wIhd34F5S0Snr2Wv7m7-K9UBpmvub9McInfY4LlVG65Zwm8GoqczHcvG39ECFwkymJoG1EN7tGQkZrEhToHPx9QppWKntGyErMaRJCe56Lsxnm-fNOBeUFKES0uVxN7dNvF82_60agSZ4AOuP_kptWu3Eew8bupFI5zUmCYGOCCn918dVHudmBSJv1Kbic4_YVw-GwTjEcbAAxi8YWS20XJU06ueQmBBNToKA"
+                    alt="Institutional Mahogany Desk" class="hero-image">
+                <div class="hero-overlay"></div>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             EXPERTISE NODES
+        ═══════════════════════════════════════════════════════════ -->
+        <section id="expertise" class="grad-expertise expertise-section">
+            <h2 class="section-label reveal">Domaines d'Excellence</h2>
+
+            <div class="node-container">
+                <!-- Node 1: Audit -->
+                <article class="node-item reveal" id="audit">
+                    <div class="node-content">
+                        <h3 class="node-title">Audit & Finance</h3>
+                        <p class="node-text">Certification des comptes, audit d'acquisition et restructuration de dette
+                            pour garantir une transparence financière absolue et une valorisation optimale de vos
+                            actifs.</p>
                     </div>
-                    <h3>Audit </h3>
-                    <p>Certification des comptes, audit d'acquisition pour garantir la
-                        transparence financière.</p>
-                    <span class="card-accent" aria-hidden="true"></span>
                 </article>
 
-                <!-- Card 2: Finance -->
-                <article class="service-card">
-                    <div class="card-icon">
-                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                            <path d="M4 28L10 20L16 24L22 12L28 4" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
+                <!-- Node 2: Juridique -->
+                <article class="node-item right reveal" id="juridique">
+                    <div class="node-content">
+                        <h3 class="node-title">Conseil Juridique & Fiscal</h3>
+                        <p class="node-text">Structuration réglementaire complexe, secrétariat juridique et optimisation
+                            patrimoniale. Nous sécurisons vos entités au sein d'un cadre législatif en constante
+                            évolution.</p>
                     </div>
-                    <h3>Conseil Financier</h3>
-                    <p>Stratégies de financement, évaluation d'entreprise et pilotage de la performance pour sécuriser
-                        votre avenir.</p>
-                    <span class="card-accent" aria-hidden="true"></span>
                 </article>
 
-                <!-- Card 3: Juridique -->
-                <article class="service-card" id="juridique">
-                    <div class="card-icon">
-                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                            <path d="M16 4V28M16 4L8 10V18L16 28L24 18V10L16 4Z" stroke="currentColor"
-                                stroke-width="1.5" fill="none" />
-                            <line x1="8" y1="14" x2="24" y2="14" stroke="currentColor" stroke-width="1.5" />
-                        </svg>
+                <!-- Node 3: Innovation -->
+                <article class="node-item reveal">
+                    <div class="node-content">
+                        <h3 class="node-title">Innovation & Data Stratégie</h3>
+                        <p class="node-text">Fusion de l'expertise humaine et de la puissance algorithmique. Nous
+                            déployons des modèles prédictifs et des architectures de données pour éclairer vos décisions
+                            stratégiques.</p>
+                        <a href="data.html" class="btn-primary"
+                            style="margin-top: 2rem; font-size: 0.65rem; padding: 0.75rem 1.5rem;">Accéder au Pôle
+                            Data</a>
                     </div>
-                    <h3>Conseil Juridique</h3>
-                    <p>Secrétariat juridique, rédaction d'actes et accompagnement dans la structuration de vos entités.
-                    </p>
-                    <span class="card-accent" aria-hidden="true"></span>
-                </article>
-
-                <!-- Card 4: Fiscalité -->
-                <article class="service-card">
-                    <div class="card-icon">
-                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                            <rect x="4" y="4" width="24" height="24" rx="3" stroke="currentColor" stroke-width="1.5"
-                                fill="none" />
-                            <line x1="10" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.5" />
-                            <line x1="10" y1="16" x2="22" y2="16" stroke="currentColor" stroke-width="1.5" />
-                            <line x1="10" y1="20" x2="18" y2="20" stroke="currentColor" stroke-width="1.5" />
-                            <path d="M20 18L22 22L26 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                        </svg>
-                    </div>
-                    <h3>Fiscalité & Optimisation</h3>
-                    <p>Gestion des déclarations fiscales et optimisation patrimoniale pour une efficacité fiscale
-                        maximale.</p>
-                    <span class="card-accent" aria-hidden="true"></span>
                 </article>
             </div>
+        </section>
 
-            <!-- Bottom link -->
-            <a href="digital.html" class="section-link">
-                Découvrir plus de services
-                <span class="link-arrow">→</span>
-            </a>
-        </div>
-    </section>
+        <!-- ═══════════════════════════════════════════════════════════
+             METHODOLOGY
+        ═══════════════════════════════════════════════════════════ -->
+        <section id="methodology" class="grad-methodology methodology-section">
+            <h2 class="section-label reveal">Approche Méthodologique</h2>
 
-    <!-- ═══════════════════════════════════════════════════════
-         METHODOLOGY SECTION — 3-Step Timeline
-    ════════════════════════════════════════════════════════ -->
-    <section id="methodology" aria-labelledby="methodology-title">
-        <div class="section-container">
-            <!-- Section Header -->
-            <div class="section-header">
-                <span class="section-label">NOTRE PROCESSUS</span>
-                <h2 id="methodology-title">Notre Approche Méthodologique</h2>
-                <span class="header-accent-bar" aria-hidden="true"></span>
-            </div>
-
-            <!-- 3-Step Timeline -->
-            <div class="timeline">
+            <div class="step-grid reveal">
                 <!-- Step 1 -->
-                <div class="timeline-step">
-                    <div class="step-icon">
-                        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                            <circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="1.5" fill="none" />
-                            <path d="M14 10V14L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                            <circle cx="22" cy="8" r="4" stroke="currentColor" stroke-width="1.2" fill="none" />
-                            <path d="M20 6L24 10" stroke="currentColor" stroke-width="1.2" />
-                        </svg>
-                    </div>
-                    <h3>1. Immersion & Analyse</h3>
-                    <p>Nous débutons par une analyse approfondie de votre écosystème. Une phase d'écoute active pour
-                        saisir vos enjeux spécifiques et identifier les leviers de croissance cachés.</p>
+                <div class="step-item">
+                    <div class="step-dot"></div>
+                    <span class="step-label">Phase I</span>
+                    <h4 class="step-title">Immersion & Analyse</h4>
+                    <p style="color: var(--text-dim); max-width: 250px; font-size: 0.9rem;">Analyse approfondie de votre
+                        écosystème pour identifier les leviers de croissance cachés.</p>
                 </div>
-
                 <!-- Step 2 -->
-                <div class="timeline-step">
-                    <div class="step-icon">
-                        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                            <rect x="4" y="8" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.5"
-                                fill="none" />
-                            <path d="M8 4V8M20 4V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                            <line x1="4" y1="14" x2="24" y2="14" stroke="currentColor" stroke-width="1.5" />
-                            <circle cx="14" cy="19" r="2" fill="currentColor" />
-                        </svg>
-                    </div>
-                    <h3>2. Stratégie Sur-Mesure</h3>
-                    <p>Chaque défi est unique. Nous élaborons des solutions tactiques personnalisées, alignées sur votre
-                        vision à long terme, refusant les réponses standardisées.</p>
+                <div class="step-item">
+                    <div class="step-dot"></div>
+                    <span class="step-label">Phase II</span>
+                    <h4 class="step-title">Stratégie Sur-Mesure</h4>
+                    <p style="color: var(--text-dim); max-width: 250px; font-size: 0.9rem;">Élaboration de solutions
+                        tactiques personnalisées, alignées sur votre vision à long terme.</p>
                 </div>
-
                 <!-- Step 3 -->
-                <div class="timeline-step">
-                    <div class="step-icon">
-                        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                            <path d="M4 24L10 16L16 20L22 8L24 4" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </div>
-                    <h3>3. Mise en Œuvre & Suivi</h3>
-                    <p>La stratégie ne vaut que par son exécution. Nous vous accompagnons opérationnellement avec un
-                        pilotage rigoureux pour garantir l'atteinte des résultats.</p>
+                <div class="step-item">
+                    <div class="step-dot"></div>
+                    <span class="step-label">Phase III</span>
+                    <h4 class="step-title">Mise en Œuvre & Suivi</h4>
+                    <p style="color: var(--text-dim); max-width: 250px; font-size: 0.9rem;">Pilotage rigoureux et
+                        accompagnement opérationnel pour garantir des résultats pérennes.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ═══════════════════════════════════════════════════════
-         TEAM / MANIFESTO — Split Screen
-    ════════════════════════════════════════════════════════ -->
-    <section id="team" aria-labelledby="team-quote">
-        <div class="team-split">
-            <!-- Left: Team Photo -->
-            <div class="team-photo">
-                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=1000&fit=crop&q=80"
-                    alt="Les associés fondateurs de GALEOS CONSEIL en réunion" loading="lazy">
+        <!-- ═══════════════════════════════════════════════════════════
+             MANIFESTO
+        ═══════════════════════════════════════════════════════════ -->
+        <section id="team" class="grad-manifesto manifesto-section">
+            <div class="manifesto-image-wrapper reveal">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYLmIPQVnfHPFWW4eSTy9dOnwoiLVfioIvLh3V0EmfQ4CAySLRgsAU_SBtb0iboSr15U6eTgO-md0s1h416n2YlZrIFwuk8-QjT8QymvdR9P0vU45zdPOnm61NANfWWv99rKrtNxutb2M9Nn1rgAxGIl9G_n4MdNiEChSskbvtQITRFRXJMlIb93pQPjTbq3oNHYNEqgopeMLRBxZxFHddlA37njO0cqtYufG_r-tVLBRUmVHy1SRt9U8M19obculwvMF_FKM03A"
+                    alt="Institutional Leather Library" class="manifesto-image">
+                <div class="manifesto-image-glow"></div>
             </div>
 
-            <!-- Right: Manifesto Text -->
-            <div class="team-text">
-                <blockquote id="team-quote">
-                    <p class="quote-mark">"Au-delà des chiffres, l'humain est au cœur de notre métier."</p>
-                    <span class="quote-icon" aria-hidden="true">"</span>
+            <div class="manifesto-content reveal">
+                <h2 class="section-label" style="font-size: 2.5rem; margin-bottom: 2rem;">Manifeste</h2>
+                <blockquote class="manifesto-quote">
+                    "Au-delà des chiffres, l'humain est au cœur de notre métier."
                 </blockquote>
-
                 <div class="manifesto-body">
-                    <p>Chez GALEOS CONSEIL, nous croyons fermement que la performance durable naît de la confiance et de
+                    <p>Chez Galeos Conseil, nous croyons fermement que la performance durable naît de la confiance et de
                         la clarté. Notre engagement dépasse la simple consultation ; nous devenons les architectes de
-                        votre transformation, bâtissant des ponts solides entre vos ambitions d'aujourd'hui et vos
-                        succès de demain.</p>
-                    <p>Chaque partenariat est une alliance. Nous mettons notre expertise au service de votre vision,
-                        avec l'intégrité et l'excellence qui définissent notre maison depuis sa fondation.</p>
+                        votre transformation.</p>
+                    <p style="margin-top: 1rem;">Chaque partenariat est une alliance. Nous mettons notre expertise au
+                        service de votre vision, avec l'intégrité et l'excellence qui définissent notre maison.</p>
                 </div>
-
-                <div class="manifesto-signature">
-                    <span class="sig-line" aria-hidden="true"></span>
-                    <p class="sig-title">Les Fondateurs</p>
-                    <p class="sig-names">Hicham Chikhi</p>
-                </div>
+                <span class="manifesto-author">Hicham Chikhi</span>
+                <span class="manifesto-title">Fondateur</span>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ═══════════════════════════════════════════════════════
-         FOOTER — Contact + Form
-    ════════════════════════════════════════════════════════ -->
-    <footer id="contact" aria-labelledby="contact-title">
-        <div class="footer-main">
-            <div class="footer-container">
-                <!-- Left: Contact Info -->
-                <div class="footer-info">
-                    <div class="footer-brand">
-                        <svg class="footer-logo-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                            <circle cx="8" cy="18" r="4" fill="currentColor" opacity="0.7" />
-                            <circle cx="18" cy="10" r="4" fill="currentColor" opacity="0.85" />
-                            <circle cx="28" cy="18" r="4" fill="currentColor" opacity="0.7" />
-                        </svg>
-                        <span class="footer-brand-text">GALEOS CONSEIL</span>
-                    </div>
-
-                    <h2 id="contact-title" class="footer-heading">CONTACT</h2>
-
-                    <address class="contact-details">
-                        <div class="contact-item">
-                            <svg class="contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                <path d="M10 2C6.13 2 3 5.13 3 9c0 5.25 7 11 7 11s7-5.75 7-11c0-3.87-3.13-7-7-7z"
-                                    fill="currentColor" opacity="0.9" />
-                                <circle cx="10" cy="9" r="2.5" fill="#0A192F" />
-                            </svg>
-                            <div>
-                                <p>123 Boulevard d'Anfa,</p>
-                                <p>Casablanca, Maroc</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <svg class="contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                <path
-                                    d="M3 5.5C3 4.67 3.67 4 4.5 4h2.58l1.28 3.2-1.64 1.64a11.5 11.5 0 005.44 5.44l1.64-1.64L17 13.92v2.58c0 .83-.67 1.5-1.5 1.5A13.5 13.5 0 013 5.5z"
-                                    fill="currentColor" opacity="0.9" />
-                            </svg>
-                            <p>+212 5 22 00 00 00</p>
-                        </div>
-                        <div class="contact-item">
-                            <svg class="contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"
-                                    fill="none" />
-                                <path d="M2 6l8 5 8-5" stroke="currentColor" stroke-width="1.5" />
-                            </svg>
-                            <p>contact@galeosconseil.com</p>
-                        </div>
-                    </address>
-
-                    <a href="#" class="map-link">
-                        VOIR SUR LA CARTE
-                        <span class="link-arrow">→</span>
-                    </a>
-                </div>
-
-                <!-- Right: Contact Form -->
-                <div class="footer-form-wrapper" >
-                    <form class="contact-form" id="contactForm" >
-                        <h3>Vous avez un projet ?</h3>
-                        <p class="form-subtitle">Discutons de vos besoins et trouvons ensemble la meilleure solution.
-                        </p>
-
+        <!-- ═══════════════════════════════════════════════════════════
+             CONTACT
+        ═══════════════════════════════════════════════════════════ -->
+        <section id="contact" class="grad-contact contact-section">
+            <div class="contact-container glass-panel reveal">
+                <div class="contact-form-wrapper">
+                    <h2 class="section-label" style="font-size: 2.5rem; margin-bottom: 3rem;">Initier un Mandat</h2>
+                    <form class="contact-form">
                         <div class="form-group">
-                            <label for="name">Nom complet</label>
-                            <div class="input-wrapper">
-                                <svg class="input-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                    <circle cx="10" cy="7" r="4" stroke="currentColor" stroke-width="1.5" fill="none" />
-                                    <path d="M3 18c0-3.87 3.13-7 7-7s7 3.13 7 7" stroke="currentColor"
-                                        stroke-width="1.5" fill="none" />
-                                </svg>
-                                <input type="text" id="name" name="name" placeholder="Entrez votre nom complet"
-                                    aria-label="Nom complet" required>
-                            </div>
+                            <input type="text" placeholder="Entité ou Nom complet" class="form-input" required>
                         </div>
-
                         <div class="form-group">
-                            <label for="email">Email professionnel</label>
-                            <div class="input-wrapper">
-                                <svg class="input-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                    <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor"
-                                        stroke-width="1.5" fill="none" />
-                                    <path d="M2 6l8 5 8-5" stroke="currentColor" stroke-width="1.5" />
-                                </svg>
-                                <input type="email" id="email" name="email" placeholder="nom@entreprise.com"
-                                    aria-label="Email professionnel" required>
-                            </div>
+                            <input type="email" placeholder="Email Professionnel Institutionnel" class="form-input"
+                                required>
                         </div>
-
                         <div class="form-group">
-                            <label for="subject">Sujet</label>
-                            <div class="input-wrapper">
-                                <svg class="input-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                    <rect x="2" y="3" width="16" height="14" rx="2" stroke="currentColor"
-                                        stroke-width="1.5" fill="none" />
-                                    <line x1="6" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.2" />
-                                    <line x1="6" y1="12" x2="12" y2="12" stroke="currentColor" stroke-width="1.2" />
-                                </svg>
-                                <input type="text" id="subject" name="subject"
-                                    placeholder="Quel est l'objet de votre demande ?" aria-label="Sujet" required >
-                            </div>
+                            <textarea placeholder="Objet de votre Mandat ou Requête" class="form-input" rows="4"
+                                required></textarea>
                         </div>
-
-                        <button type="submit" class="btn-submit">
-                            ENVOYER
-                            <svg class="submit-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                <path d="M3 10L15 10M15 10L10 5M15 10L10 15" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                        </button>
+                        <button type="submit" class="btn-primary"
+                            style="align-self: flex-start; margin-top: 2rem;">Transmettre</button>
                     </form>
                 </div>
+
+                <div class="contact-info">
+                    <div class="info-group">
+                        <span class="info-label">Siège Social</span>
+                        <p class="info-text">123 Boulevard d'Anfa,<br>Casablanca, Maroc</p>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label">Contact Direct</span>
+                        <p class="info-text">+212 5 22 00 00 00<br>contact@galeosconseil.com</p>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label">Accès Privé</span>
+                        <a href="data.html"
+                            style="color: var(--gold); text-decoration: none; font-size: 0.9rem;">Portail Data &
+                            Analytics
+                            →</a>
+                    </div>
+                </div>
             </div>
+        </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════════════════════ -->
+    <footer class="reveal">
+        <div class="footer-left">
+            <span class="footer-brand">Galeos Conseil</span>
+            <p class="footer-copy">© 2026 Galeos Conseil. Engineered by AVYR Digital.</p>
         </div>
 
-        <!-- Copyright Bar -->
-        <div class="footer-bottom">
-            <p>© 2026 GALEOS CONSEIL. Tous droits réservés.</p>
-            <div class="footer-legal">
-                <a href="#">Mentions légales</a>
-                <a href="#">Politique de confidentialité</a>
-            </div>
+        <div class="footer-links">
+            <a href="#">Mentions Légales</a>
+            <a href="#">Confidentialité</a>
+            <a href="#">Honoraires</a>
         </div>
     </footer>
 

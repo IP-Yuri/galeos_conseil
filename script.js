@@ -1,75 +1,116 @@
 /* ═══════════════════════════════════════════════════════════
-   GALEOS CONSEIL — JavaScript
-   Vanilla JS: Sticky Nav + Mobile Menu + Smooth Scroll
+   GALEOS — INTERACTIVE ENGINE (Seamless Premium Edition)
    ═══════════════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // ─── Element References ───
-    const navbar    = document.getElementById('navbar');
-    const hamburger = document.getElementById('hamburger');
-    const navLinks  = document.getElementById('navLinks');
-
-    // ─── 1. Sticky Navbar Scroll Effect ───
-    // Adds a "scrolled" class when user scrolls past 60px,
-    // which triggers the blur + solid background in CSS.
-    const SCROLL_THRESHOLD = 60;
-
+    // ─── Navbar Scroll Effect ───
+    const navbar = document.getElementById('navbar');
     const handleScroll = () => {
-        if (window.scrollY > SCROLL_THRESHOLD) {
+        if (window.scrollY > 50) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
     };
+    window.addEventListener('scroll', handleScroll);
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    // Run once on load in case page is already scrolled
-    handleScroll();
-
-    // ─── 2. Mobile Hamburger Toggle ───
-    hamburger.addEventListener('click', () => {
-        const isOpen = hamburger.classList.toggle('active');
-        navLinks.classList.toggle('active');
-
-        // Update ARIA state for accessibility
-        hamburger.setAttribute('aria-expanded', isOpen);
-
-        // Prevent body scroll when menu is open
-        document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
-
-    // ─── 3. Close Mobile Menu on Link Click ───
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-            hamburger.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
+    // ─── Intersection Observer for Reveal Animations ───
+    const revealCallback = (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
         });
+    };
+
+    const revealObserver = new IntersectionObserver(revealCallback, {
+        root: null,
+        threshold: 0.1,
+        rootMargin: '0px'
     });
 
-    // ─── 4. Smooth Scroll for Anchor Links ───
-    // Offset by navbar height so sections aren't hidden behind it
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', (e) => {
-            const targetId = anchor.getAttribute('href');
-            if (targetId === '#') return; // skip bare "#" links
+    document.querySelectorAll('.reveal').forEach(el => {
+        revealObserver.observe(el);
+    });
 
-            const target = document.querySelector(targetId);
-            if (!target) return;
+    // ─── Smooth Scroll for Anchors ───
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#' || !targetId.startsWith('#')) return;
 
             e.preventDefault();
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                const navHeight = navbar.offsetHeight;
+                const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
 
-            const navHeight = navbar.offsetHeight;
-            const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight;
-
-            window.scrollTo({
-                top: targetPos,
-                behavior: 'smooth'
-            });
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
         });
     });
+
+    // ─── Hamburger Menu Logic ───
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const navLinksContainer = document.querySelector('.nav-links');
+
+    if (hamburgerBtn && navLinksContainer) {
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            navLinksContainer.classList.toggle('active');
+            document.body.style.overflow = navLinksContainer.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Close menu on link click
+        navLinksContainer.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const isDropdownToggle = link.parentElement.classList.contains('dropdown');
+                
+                if (window.innerWidth <= 1024 && isDropdownToggle) {
+                    e.preventDefault();
+                    const dropdownContent = link.nextElementSibling;
+                    if (dropdownContent) {
+                        dropdownContent.classList.toggle('active');
+                    }
+                } else {
+                    hamburgerBtn.classList.remove('active');
+                    navLinksContainer.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    }
+
+    // ─── Contact Form Submission Simulation ───
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const submitBtn = contactForm.querySelector('button');
+            const originalText = submitBtn.textContent;
+
+            submitBtn.textContent = 'TRANSMISSION...';
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.5';
+
+            // Simulate API logic
+            setTimeout(() => {
+                submitBtn.textContent = 'TRANSMIS';
+                submitBtn.style.background = 'var(--gold-dim)';
+
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                    submitBtn.style.background = 'transparent';
+                    contactForm.reset();
+                }, 3000);
+            }, 1500);
+        });
+    }
 
 });
